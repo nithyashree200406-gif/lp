@@ -18,9 +18,9 @@ function App() {
   const images = [img1, img2, img3, img4, img5];
   const [currentImage, setCurrentImage] = useState(0);
 
-  const [noPosition, setNoPosition] = useState({
+ const [noPosition, setNoPosition] = useState({
   top: "0px",
-  left: "110px",
+  left: "120px",
 });
 
   /* IMAGE SLIDER */
@@ -33,15 +33,25 @@ function App() {
   }, []);
 
   /* MOVE NO BUTTON + COUNTER LOGIC */
-  const moveNoButton = () => {
-  const baseDistance = 60 + noCount * 15; // increases distance each time
+ const moveNoButton = () => {
+  const container = document.querySelector(".btn-group");
 
-  const top = Math.random() * baseDistance;
-  const left = Math.random() * baseDistance;
+  if (!container) return;
+
+  const rect = container.getBoundingClientRect();
+
+  const btnWidth = 80;
+  const btnHeight = 40;
+
+  const maxLeft = rect.width - btnWidth;
+  const maxTop = rect.height - btnHeight;
+
+  const top = Math.random() * maxTop;
+  const left = Math.random() * maxLeft;
 
   setNoPosition({
-    top: `${top}%`,
-    left: `${left}%`,
+    top,
+    left,
   });
 
   setNoCount((prev) => {
@@ -145,16 +155,16 @@ useEffect(() => {
                
 
               <button
-                className="no-btn"
-                onMouseEnter={moveNoButton}
-                style={{
-                  position: "absolute",
-                  top: noPosition.top,
-                  left: noPosition.left,
-                }}
-              >
-                NO 😜
-              </button>
+  className="no-btn"
+  onMouseEnter={moveNoButton}
+  onTouchStart={moveNoButton}
+  style={{
+    top: noPosition.top,
+    left: noPosition.left,
+  }}
+>
+  NO 😜
+</button>
 
             </div>
           </>
@@ -213,7 +223,7 @@ useEffect(() => {
           <div className="modal">
             <h2>💔 Wait...</h2>
             <p>
-              You clicked NO too many times 😢  
+              Yenda ippadi pandra na pavum 😢  
               Please think again ❤️
             </p>
 
